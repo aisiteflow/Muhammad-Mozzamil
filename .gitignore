@@ -1,0 +1,12 @@
+# Exclude raw large PDFs and source folders (GitHub has a 100 MB per-file limit)
+4th/
+5th Semester mid Project School/
+5thSemester Project Resort final/
+public/
+assets/raw_check/
+assets/cut_check/
+*.pdf
+*.psd
+*.tmp
+.DS_Store
+Thumbs.db

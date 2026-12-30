@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muhammad Mozzamil — Architecture Portfolio</title>
+  <meta name="description" content="Architecture Portfolio by Muhammad Mozzamil (Roll No. 36, Reg No. 24ABARC1038)." />
+
+  <link rel="preload" as="image" href="assets/img/portrait.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="glow glow--tl" aria-hidden="true"></div>
+  <div class="glow glow--br" aria-hidden="true"></div>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- Clean Minimal Header -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top"><span class="brand__dot"></span>M. Mozzamil</a>
+    <nav class="nav">
+      <a class="hide-sm" href="#work">Projects</a>
+      <a class="hide-sm" href="#about">About</a>
+      <button class="btn btn--solid btn--sm" id="playBtn" type="button">▶ Slide Show</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1ST PAGE: COVER -->
+    <section class="hero" aria-label="Cover">
+      <div class="hero__stage">
+        <div class="hero__title-bg" aria-hidden="true">
+          <div class="hero__kicker">Architecture</div>
+          <div class="hero__big" data-text="PORTFOLIO">PORTFOLIO</div>
+        </div>
+        <figure class="hero__photo">
+          <img src="assets/img/portrait.webp" alt="Muhammad Mozzamil" width="720" height="1176" fetchpriority="high" />
+        </figure>
+      </div>
+
+      <div class="hero__bottom">
+        <div>
+          <div class="hero__hi">Hi, I am</div>
+          <h1 class="hero__name">Muhammad <span>Mozzamil</span></h1>
+          <div class="info-pill-row">
+            <div><div class="info-pill__label">Roll No.</div><div class="info-pill__val">36</div></div>
+            <div><div class="info-pill__label">Reg No.</div><div class="info-pill__val">24ABARC1038</div></div>
+            <div><div class="info-pill__label">Projects</div><div class="info-pill__val">6 Studios</div></div>
+          </div>
+        </div>
+        <div class="hero__btns">
+          <a class="btn btn--soft" href="#work">See Projects ↓</a>
+          <button class="btn btn--solid" id="playBtnHero" type="button">▶ Watch Slides</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMPLE PROJECT GRID -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-head__tag">My Work</div>
+          <h2 class="sec-head__title">6 Architecture Projects</h2>
+          <p class="sec-head__sub">Arranged from 2nd Semester Final to 5th Semester Final. Tap any project to view its pages clearly.</p>
+        </div>
+        <div class="grid-3" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ALL PROJECTS (CLEAN 5-PAGE GALLERIES) -->
+    <section class="section" id="projects" style="padding-top: 24px;">
+      <div class="wrap">
+        <div class="projects" id="projectsList"></div>
+      </div>
+    </section>
+
+    <!-- SIMPLE ABOUT / THANK YOU -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="about reveal">
+          <div>
+            <h2 class="about__title">Thank You</h2>
+            <p class="about__text">Thank you for viewing my architecture portfolio. Click any page to zoom in clearly, or play the slide show for an easy full-screen view.</p>
+            <div class="about__pills">
+              <div class="about__pill"><small>Name</small><strong>Muhammad Mozzamil</strong></div>
+              <div class="about__pill"><small>Roll No.</small><strong>36</strong></div>
+              <div class="about__pill"><small>Reg No.</small><strong>24ABARC1038</strong></div>
+            </div>
+            <div class="hero__btns">
+              <button class="btn btn--solid" id="playBtnEnd" type="button">▶ Slide Show</button>
+              <button class="btn btn--soft" type="button" onclick="window.print()">Save PDF</button>
+            </div>
+          </div>
+          <div class="about__photo">
+            <img src="assets/img/portrait.webp" alt="Muhammad Mozzamil" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Architecture Portfolio · <strong>Muhammad Mozzamil</strong> · Roll No. 36 · 24ABARC1038
+  </footer>
+
+  <!-- Color Wipe Transition -->
+  <div class="wipe" id="wipe" aria-hidden="true"><span class="w1"></span><span class="w2"></span></div>
+
+  <!-- Slide Show Mode -->
+  <div class="deck" id="deck" role="dialog" aria-modal="true" aria-label="Slide Show">
+    <div class="modal-bar">
+      <div class="modal-title"><span class="badge-num" id="deckCount">01 / 28</span><span id="deckTitle">Cover</span></div>
+      <div class="modal-btns">
+        <button class="mbtn" id="autoBtn" type="button">Auto Play</button>
+        <button class="mbtn" id="deckClose" type="button">✕ Close</button>
+      </div>
+    </div>
+    <div class="deck__stage"><div class="deck__slide" id="deckSlide"></div></div>
+    <div class="deck__foot">
+      <button class="mbtn" id="deckPrev" type="button">← Back</button>
+      <div class="deck__track"><div class="deck__fill" id="deckFill"></div></div>
+      <button class="mbtn" id="deckNext" type="button">Next →</button>
+    </div>
+  </div>
+
+  <!-- Simple Full-Page Zoom Viewer -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Page Viewer">
+    <div class="modal-bar">
+      <div class="modal-title"><span class="badge-num" id="vNum">01</span><span id="vTitle">Project</span></div>
+      <div class="modal-btns" id="vTabs"></div>
+      <div class="modal-btns">
+        <button class="mbtn" id="vOut" type="button">−</button>
+        <button class="mbtn" id="vReset" type="button">100%</button>
+        <button class="mbtn" id="vIn" type="button">+</button>
+        <button class="mbtn" id="vClose" type="button">✕ Close</button>
+      </div>
+    </div>
+    <div class="viewer__stage" id="vStage">
+      <button class="v-arrow v-arrow--l" id="vPrev" type="button" aria-label="Previous">‹</button>
+      <img id="vImg" src="" alt="" />
+      <button class="v-arrow v-arrow--r" id="vNext" type="button" aria-label="Next">›</button>
+    </div>
+    <div class="viewer__foot">
+      <span id="vCap">Page</span>
+      <span>Scroll or double-click to zoom · Drag to move · ← / → flip pages</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
