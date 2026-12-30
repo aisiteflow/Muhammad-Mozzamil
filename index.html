@@ -2,15 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e4f46" />
   <title>Muhammad Mozzamil — Architecture Portfolio</title>
-  <meta name="description" content="Architecture Portfolio by Muhammad Mozzamil (Roll No. 36, Reg No. 24ABARC1038)." />
+  <meta name="description" content="Architecture Portfolio by Muhammad Mozzamil — B.Arch student designing calm, functional, and climate-friendly homes, mosques, cafes, schools, and resorts." />
+  <meta property="og:title" content="Muhammad Mozzamil — Architecture Portfolio" />
+  <meta property="og:description" content="Explore 6 architecture projects (Studio, Residential, Mosque, Cafe, School &amp; Resort) with full zoomable pages." />
+  <meta property="og:type" content="website" />
 
   <link rel="preload" as="image" href="assets/img/portrait.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Vercel Web Analytics (static HTML — no Next.js needed) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <div class="glow glow--tl" aria-hidden="true"></div>
@@ -19,7 +29,7 @@
 
   <!-- Clean Minimal Header -->
   <header class="topbar" id="topbar">
-    <a class="brand" href="#top"><span class="brand__dot"></span>M. Mozzamil</a>
+    <a class="brand" href="#top"><span class="brand__dot"></span><span>M. Mozzamil</span></a>
     <nav class="nav">
       <a class="hide-sm" href="#work">Projects</a>
       <a class="hide-sm" href="#about">About</a>
@@ -28,7 +38,7 @@
   </header>
 
   <main id="top">
-    <!-- 1ST PAGE: COVER -->
+    <!-- 1ST PAGE: COVER + CLEAR INTRO -->
     <section class="hero" aria-label="Cover">
       <div class="hero__stage">
         <div class="hero__title-bg" aria-hidden="true">
@@ -36,14 +46,23 @@
           <div class="hero__big" data-text="PORTFOLIO">PORTFOLIO</div>
         </div>
         <figure class="hero__photo">
-          <img src="assets/img/portrait.webp" alt="Muhammad Mozzamil" width="720" height="1176" fetchpriority="high" />
+          <img src="assets/img/portrait.webp" alt="Muhammad Mozzamil" width="720" height="1176" fetchpriority="high" decoding="sync" />
         </figure>
       </div>
 
       <div class="hero__bottom">
-        <div>
+        <div class="hero__intro-col">
           <div class="hero__hi">Hi, I am</div>
           <h1 class="hero__name">Muhammad <span>Mozzamil</span></h1>
+          <p class="hero__bio">
+            I am an <strong>Architecture Student (B.Arch)</strong> who designs calm, practical, and climate-friendly spaces — from homes and cafes to mosques, schools, and lakeside resorts.
+          </p>
+          <div class="skill-chips" aria-label="What I do">
+            <span>Floor Plans</span>
+            <span>3D Renders</span>
+            <span>Site &amp; Climate</span>
+            <span>Elevations &amp; Models</span>
+          </div>
           <div class="info-pill-row">
             <div><div class="info-pill__label">Roll No.</div><div class="info-pill__val">36</div></div>
             <div><div class="info-pill__label">Reg No.</div><div class="info-pill__val">24ABARC1038</div></div>
@@ -63,14 +82,14 @@
         <div class="sec-head reveal">
           <div class="sec-head__tag">My Work</div>
           <h2 class="sec-head__title">6 Architecture Projects</h2>
-          <p class="sec-head__sub">Arranged from 2nd Semester Final to 5th Semester Final. Tap any project to view its pages clearly.</p>
+          <p class="sec-head__sub">From 2nd Semester Final to 5th Semester Final. Tap any image to view &amp; pinch-zoom on mobile.</p>
         </div>
         <div class="grid-3" id="grid"></div>
       </div>
     </section>
 
     <!-- ALL PROJECTS (CLEAN 5-PAGE GALLERIES) -->
-    <section class="section" id="projects" style="padding-top: 24px;">
+    <section class="section" id="projects" style="padding-top: 12px;">
       <div class="wrap">
         <div class="projects" id="projectsList"></div>
       </div>
@@ -81,14 +100,17 @@
       <div class="wrap">
         <div class="about reveal">
           <div>
-            <h2 class="about__title">Thank You</h2>
-            <p class="about__text">Thank you for viewing my architecture portfolio. Click any page to zoom in clearly, or play the slide show for an easy full-screen view.</p>
+            <div class="sec-head__tag" style="text-align:left;margin-bottom:6px;">About Me</div>
+            <h2 class="about__title">Muhammad Mozzamil</h2>
+            <p class="about__text">
+              I focus on thoughtful, easy-to-live-in architecture that respects local weather, natural light, and site slopes. My work combines research, hand sketches, CAD plans, and 3D views to tell each project's story clearly.
+            </p>
             <div class="about__pills">
-              <div class="about__pill"><small>Name</small><strong>Muhammad Mozzamil</strong></div>
+              <div class="about__pill"><small>Degree</small><strong>B.Arch Student</strong></div>
               <div class="about__pill"><small>Roll No.</small><strong>36</strong></div>
               <div class="about__pill"><small>Reg No.</small><strong>24ABARC1038</strong></div>
             </div>
-            <div class="hero__btns">
+            <div class="hero__btns" style="justify-content:flex-start;">
               <button class="btn btn--solid" id="playBtnEnd" type="button">▶ Slide Show</button>
               <button class="btn btn--soft" type="button" onclick="window.print()">Save PDF</button>
             </div>
@@ -125,26 +147,30 @@
     </div>
   </div>
 
-  <!-- Simple Full-Page Zoom Viewer -->
+  <!-- Mobile-Friendly Full-Page Viewer with Two-Finger Pinch Zoom -->
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Page Viewer">
     <div class="modal-bar">
       <div class="modal-title"><span class="badge-num" id="vNum">01</span><span id="vTitle">Project</span></div>
       <div class="modal-btns" id="vTabs"></div>
       <div class="modal-btns">
-        <button class="mbtn" id="vOut" type="button">−</button>
+        <button class="mbtn" id="vOut" type="button" aria-label="Zoom out">−</button>
         <button class="mbtn" id="vReset" type="button">100%</button>
-        <button class="mbtn" id="vIn" type="button">+</button>
-        <button class="mbtn" id="vClose" type="button">✕ Close</button>
+        <button class="mbtn" id="vIn" type="button" aria-label="Zoom in">+</button>
+        <button class="mbtn" id="vClose" type="button">✕</button>
       </div>
     </div>
     <div class="viewer__stage" id="vStage">
-      <button class="v-arrow v-arrow--l" id="vPrev" type="button" aria-label="Previous">‹</button>
+      <button class="v-arrow v-arrow--l hide-mob" id="vPrev" type="button" aria-label="Previous">‹</button>
       <img id="vImg" src="" alt="" />
-      <button class="v-arrow v-arrow--r" id="vNext" type="button" aria-label="Next">›</button>
+      <button class="v-arrow v-arrow--r hide-mob" id="vNext" type="button" aria-label="Next">›</button>
     </div>
     <div class="viewer__foot">
-      <span id="vCap">Page</span>
-      <span>Scroll or double-click to zoom · Drag to move · ← / → flip pages</span>
+      <div class="viewer__mob-nav">
+        <button class="mbtn" id="vPrevMob" type="button">← Prev Page</button>
+        <span id="vCap" class="viewer__cap">Page</span>
+        <button class="mbtn" id="vNextMob" type="button">Next Page →</button>
+      </div>
+      <div class="viewer__hint">Pinch with 2 fingers or double-tap to zoom · Drag to move · Swipe to switch</div>
     </div>
   </div>
 

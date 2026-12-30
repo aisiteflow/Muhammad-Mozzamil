@@ -1,6 +1,6 @@
 /* ============================================================================
-   MUHAMMAD MOZZAMIL — CLEAN MINIMALIST ARCHITECTURE PORTFOLIO APP
-   Simple, warm, fast, easy for everyone to use.
+   MUHAMMAD MOZZAMIL — CLEAN, MOBILE-FRIENDLY ARCHITECTURE PORTFOLIO APP
+   True 2-finger pinch zoom · Swipe pages · 1-finger pan · Slide Show
    ============================================================================ */
 
 const STUDENT = { name: "Muhammad Mozzamil", roll: "36", reg: "24ABARC1038" };
@@ -13,7 +13,7 @@ const PROJECTS = [
     sub: "The Timeless Studio",
     sem: "2nd Final",
     place: "Case Study: Louvre Abu Dhabi",
-    desc: "A creative studio project inspired by the Louvre Abu Dhabi — focusing on natural light, simple geometry, models, and clean floor plans.",
+    desc: "A creative studio inspired by the Louvre Abu Dhabi — focusing on natural light, simple geometry, models, and clean floor plans.",
     hero: "assets/img/01-studio-hero.webp",
     single: true,
     pages: [
@@ -108,15 +108,15 @@ const PROJECTS = [
   },
 ];
 
-// Flat list of all 26 pages
+// All 26 pages in order
 const ALL = [];
 PROJECTS.forEach((p, pi) => p.pages.forEach((pg, gi) => ALL.push({ pi, gi, p, pg })));
 
 // Render Simple 3x2 Grid
 document.getElementById("grid").innerHTML = PROJECTS.map((p, i) => `
-  <a class="card reveal" href="#proj-${p.id}" style="transition-delay:${i * 50}ms">
+  <a class="card reveal" href="#proj-${p.id}" style="transition-delay:${i * 45}ms">
     <div class="card__img">
-      <img src="${p.hero}" alt="${p.name}" loading="lazy" />
+      <img src="${p.hero}" alt="${p.name}" loading="lazy" decoding="async" />
       <div class="card__badges">
         <span class="badge-num">${p.num}</span>
         <span class="badge-sem">${p.sem}</span>
@@ -127,12 +127,12 @@ document.getElementById("grid").innerHTML = PROJECTS.map((p, i) => `
         <div class="card__title">${p.name}</div>
         <div class="card__sub">${p.sub}</div>
       </div>
-      <span style="color:var(--teal);font-weight:800;">→</span>
+      <span style="color:var(--teal);font-weight:800;font-size:18px;">→</span>
     </div>
   </a>`).join("");
 
 // Render Clean Project Sections
-const rots = [-2.5, -1.2, 0, 1.2, 2.5];
+const rots = [-2.2, -1.1, 0, 1.1, 2.2];
 document.getElementById("projectsList").innerHTML = PROJECTS.map((p, pi) => `
   <article class="proj reveal" id="proj-${p.id}">
     <div class="proj__top">
@@ -149,13 +149,13 @@ document.getElementById("projectsList").innerHTML = PROJECTS.map((p, pi) => `
     ${p.single
       ? `<div class="spread spread--single">
           <div class="page" data-open="${pi}:0" style="--r:0deg;--d:0ms">
-            <div class="page__img"><img src="${p.pages[0].src}" alt="${p.name}" loading="lazy" /><span class="page__num">1 / 1</span></div>
+            <div class="page__img"><img src="${p.pages[0].src}" alt="${p.name}" loading="lazy" decoding="async" /><span class="page__num">1 / 1</span></div>
             <div class="page__label">${p.pages[0].label}</div>
           </div>
           <div>
             <p class="proj__desc">${p.desc}</p>
             <div class="proj__actions">
-              <button class="btn btn--solid btn--sm" type="button" data-open="${pi}:0">View Full Page</button>
+              <button class="btn btn--solid btn--sm" type="button" data-open="${pi}:0">Tap to Zoom</button>
               <button class="btn btn--soft btn--sm" type="button" data-slide="${pi}">▶ Play Slides</button>
             </div>
           </div>
@@ -163,16 +163,16 @@ document.getElementById("projectsList").innerHTML = PROJECTS.map((p, pi) => `
       : `<p class="proj__desc">${p.desc}</p>
         <div class="spread">
           ${p.pages.map((pg, gi) => `
-            <div class="page" data-open="${pi}:${gi}" style="--r:${rots[gi]}deg;--d:${gi * 70}ms">
+            <div class="page" data-open="${pi}:${gi}" style="--r:${rots[gi]}deg;--d:${gi * 65}ms">
               <div class="page__img ${p.isRes ? "page__img--res" : ""}">
-                <img src="${pg.thumb}" alt="${p.name} ${pg.label}" loading="lazy" />
+                <img src="${pg.thumb}" alt="${p.name} ${pg.label}" loading="lazy" decoding="async" />
                 <span class="page__num">${gi + 1} / ${p.pages.length}</span>
               </div>
               <div class="page__label">${pg.label}</div>
             </div>`).join("")}
         </div>
         <div class="proj__foot">
-          <span style="font-size:12.5px;color:var(--muted);">Tap any page to open &amp; zoom</span>
+          <span style="font-size:12.5px;color:var(--muted);">Tap any page · Pinch to zoom on phone</span>
           <div class="proj__actions">
             <button class="btn btn--solid btn--sm" type="button" data-open="${pi}:0">Open Pages</button>
             <button class="btn btn--soft btn--sm" type="button" data-slide="${pi}">▶ Play Slides</button>
@@ -191,10 +191,12 @@ window.addEventListener("scroll", () => {
 
 const obs = new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); } });
-}, { threshold: 0.12 });
+}, { threshold: 0.08 });
 document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
 
-// Full-Page Zoom Viewer
+// ============================================================================
+// FULL-PAGE VIEWER: TRUE 2-FINGER PINCH ZOOM, 1-FINGER PAN, SWIPE & DOUBLE-TAP
+// ============================================================================
 const v = {
   el: document.getElementById("viewer"),
   num: document.getElementById("vNum"),
@@ -204,53 +206,165 @@ const v = {
   img: document.getElementById("vImg"),
   cap: document.getElementById("vCap"),
   reset: document.getElementById("vReset"),
-  pi: 0, gi: 0, scale: 1, tx: 0, ty: 0, drag: false, dx: 0, dy: 0,
+  pi: 0, gi: 0,
+  scale: 1, tx: 0, ty: 0,
+  // Multi-touch pointer tracking
+  ptrs: new Map(),
+  pinchStartDist: 0,
+  pinchStartScale: 1,
+  pinchStartMid: { x: 0, y: 0 },
+  pinchStartT: { x: 0, y: 0 },
+  dragStart: { x: 0, y: 0 },
+  dragStartT: { x: 0, y: 0 },
+  swipeStartX: null,
+  lastTap: 0,
 };
 
-function applyV() { v.img.style.transform = `translate(${v.tx}px,${v.ty}px) scale(${v.scale})`; v.reset.textContent = `${Math.round(v.scale * 100)}%`; }
-function resetV() { v.scale = 1; v.tx = 0; v.ty = 0; applyV(); }
+const MIN_SCALE = 1;
+const MAX_SCALE = 5;
+
+function clampPan() {
+  if (v.scale <= 1.02) { v.tx = 0; v.ty = 0; return; }
+  const rect = v.stage.getBoundingClientRect();
+  const maxX = rect.width * (v.scale - 0.5) * 0.65;
+  const maxY = rect.height * (v.scale - 0.5) * 0.65;
+  v.tx = Math.max(-maxX, Math.min(maxX, v.tx));
+  v.ty = Math.max(-maxY, Math.min(maxY, v.ty));
+}
+
+function applyV(smooth = false) {
+  v.img.style.transition = smooth ? "transform 0.18s ease-out" : "none";
+  clampPan();
+  v.img.style.transform = `translate3d(${v.tx}px, ${v.ty}px, 0) scale(${v.scale})`;
+  v.reset.textContent = `${Math.round(v.scale * 100)}%`;
+}
+
+function resetV(smooth = true) { v.scale = 1; v.tx = 0; v.ty = 0; applyV(smooth); }
 
 function renderV() {
   const p = PROJECTS[v.pi], pg = p.pages[v.gi];
   v.num.textContent = p.num;
   v.title.textContent = `${p.name} (${p.sem})`;
-  v.img.src = pg.src; v.img.alt = pg.label;
-  v.cap.textContent = `${p.name} — ${pg.label}`;
+  v.img.src = pg.src; v.img.alt = `${p.name} ${pg.label}`;
+  v.cap.textContent = `${p.name} · ${pg.label}`;
   v.tabs.innerHTML = p.pages.map((_, i) => `<button class="mbtn ${i === v.gi ? "active" : ""}" type="button" data-vt="${i}">${i + 1}</button>`).join("");
-  resetV();
+  resetV(false);
 }
 
-function openV(pi, gi = 0) { v.pi = pi; v.gi = gi; renderV(); v.el.classList.add("open"); document.body.classList.add("modal-open"); }
-function closeV() { v.el.classList.remove("open"); if (!deck.el.classList.contains("open")) document.body.classList.remove("modal-open"); }
+function openV(pi, gi = 0) {
+  v.pi = pi; v.gi = gi; v.ptrs.clear();
+  renderV();
+  v.el.classList.add("open");
+  document.body.classList.add("modal-open");
+}
+
+function closeV() {
+  v.ptrs.clear();
+  v.el.classList.remove("open");
+  if (!deck.el.classList.contains("open")) document.body.classList.remove("modal-open");
+}
+
 function stepV(dir) {
   const cur = ALL.findIndex((x) => x.pi === v.pi && x.gi === v.gi);
   const nxt = ALL[(cur + dir + ALL.length) % ALL.length];
-  v.pi = nxt.pi; v.gi = nxt.gi; renderV();
+  v.pi = nxt.pi; v.gi = nxt.gi;
+  renderV();
 }
+
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function mid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
 
 v.tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-vt]"); if (b) { v.gi = Number(b.dataset.vt); renderV(); } });
 document.getElementById("vPrev").addEventListener("click", (e) => { e.stopPropagation(); stepV(-1); });
 document.getElementById("vNext").addEventListener("click", (e) => { e.stopPropagation(); stepV(1); });
+document.getElementById("vPrevMob").addEventListener("click", () => stepV(-1));
+document.getElementById("vNextMob").addEventListener("click", () => stepV(1));
 document.getElementById("vClose").addEventListener("click", closeV);
-document.getElementById("vIn").addEventListener("click", () => { v.scale = Math.min(4.5, +(v.scale + 0.4).toFixed(2)); applyV(); });
-document.getElementById("vOut").addEventListener("click", () => { v.scale = Math.max(0.8, +(v.scale - 0.4).toFixed(2)); if (v.scale <= 1) { v.tx = 0; v.ty = 0; } applyV(); });
-v.reset.addEventListener("click", resetV);
+document.getElementById("vIn").addEventListener("click", () => { v.scale = Math.min(MAX_SCALE, +(v.scale + 0.5).toFixed(2)); applyV(true); });
+document.getElementById("vOut").addEventListener("click", () => { v.scale = Math.max(MIN_SCALE, +(v.scale - 0.5).toFixed(2)); applyV(true); });
+v.reset.addEventListener("click", () => resetV(true));
+
+// Desktop mouse wheel zoom
 v.stage.addEventListener("wheel", (e) => {
   e.preventDefault();
-  v.scale = Math.min(4.5, Math.max(0.8, +(v.scale + (e.deltaY < 0 ? 0.25 : -0.25)).toFixed(2)));
-  if (v.scale <= 1) { v.tx = 0; v.ty = 0; }
-  applyV();
+  v.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(v.scale + (e.deltaY < 0 ? 0.3 : -0.3)).toFixed(2)));
+  applyV(true);
 }, { passive: false });
-v.stage.addEventListener("dblclick", (e) => { if (e.target.closest("button")) return; if (v.scale > 1.1) resetV(); else { v.scale = 2.3; applyV(); } });
+
+// Multi-touch Pointer Events (2-finger pinch + 1-finger pan + swipe + double-tap)
 v.stage.addEventListener("pointerdown", (e) => {
   if (e.target.closest("button")) return;
-  if (e.target === v.stage) { closeV(); return; }
-  v.drag = true; v.dx = e.clientX - v.tx; v.dy = e.clientY - v.ty; v.stage.classList.add("drag");
-});
-window.addEventListener("pointermove", (e) => { if (!v.drag) return; v.tx = e.clientX - v.dx; v.ty = e.clientY - v.dy; applyV(); });
-window.addEventListener("pointerup", () => { v.drag = false; v.stage.classList.remove("drag"); });
+  v.stage.setPointerCapture(e.pointerId);
+  v.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-// Simple Slide Show (Cover + all 26 pages + Thank You)
+  if (v.ptrs.size === 1) {
+    // Double-tap zoom detection
+    const now = Date.now();
+    if (now - v.lastTap < 280) {
+      if (v.scale > 1.15) resetV(true);
+      else { v.scale = 2.6; applyV(true); }
+      v.lastTap = 0;
+    } else {
+      v.lastTap = now;
+    }
+    v.dragStart = { x: e.clientX, y: e.clientY };
+    v.dragStartT = { x: v.tx, y: v.ty };
+    v.swipeStartX = v.scale <= 1.05 ? e.clientX : null;
+    v.stage.classList.add("drag");
+  } else if (v.ptrs.size === 2) {
+    const [a, b] = [...v.ptrs.values()];
+    v.pinchStartDist = Math.max(10, dist(a, b));
+    v.pinchStartScale = v.scale;
+    v.pinchStartMid = mid(a, b);
+    v.pinchStartT = { x: v.tx, y: v.ty };
+    v.swipeStartX = null;
+  }
+});
+
+v.stage.addEventListener("pointermove", (e) => {
+  if (!v.ptrs.has(e.pointerId)) return;
+  v.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (v.ptrs.size === 2) {
+    const [a, b] = [...v.ptrs.values()];
+    const curDist = dist(a, b);
+    const curMid = mid(a, b);
+    v.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, v.pinchStartScale * (curDist / v.pinchStartDist)));
+    v.tx = v.pinchStartT.x + (curMid.x - v.pinchStartMid.x);
+    v.ty = v.pinchStartT.y + (curMid.y - v.pinchStartMid.y);
+    applyV(false);
+  } else if (v.ptrs.size === 1 && v.scale > 1.02) {
+    v.tx = v.dragStartT.x + (e.clientX - v.dragStart.x);
+    v.ty = v.dragStartT.y + (e.clientY - v.dragStart.y);
+    applyV(false);
+  }
+});
+
+function endPointer(e) {
+  if (!v.ptrs.has(e.pointerId)) return;
+  // Detect quick horizontal swipe when unzoomed
+  if (v.ptrs.size === 1 && v.swipeStartX !== null && v.scale <= 1.05) {
+    const dx = e.clientX - v.swipeStartX;
+    if (Math.abs(dx) > 65) stepV(dx < 0 ? 1 : -1);
+  }
+  v.ptrs.delete(e.pointerId);
+  if (v.ptrs.size === 1) {
+    const [rem] = [...v.ptrs.values()];
+    v.dragStart = { x: rem.x, y: rem.y };
+    v.dragStartT = { x: v.tx, y: v.ty };
+  }
+  if (v.ptrs.size === 0) {
+    v.swipeStartX = null;
+    v.stage.classList.remove("drag");
+    applyV(true);
+  }
+}
+v.stage.addEventListener("pointerup", endPointer);
+v.stage.addEventListener("pointercancel", endPointer);
+
+// ============================================================================
+// SLIDE SHOW (Cover + 26 pages + Thank You)
+// ============================================================================
 const SLIDES = [
   {
     label: "Cover",
@@ -260,7 +374,8 @@ const SLIDES = [
           <span class="badge-sem">Architecture Portfolio</span>
           <div class="ds-cover__big">Portfolio</div>
           <div style="font-family:var(--font-serif);font-style:italic;font-size:21px;color:var(--teal);">Hi, I am</div>
-          <div style="font-family:var(--font-display);font-size:clamp(28px,3.6vw,44px);font-weight:700;text-transform:uppercase;margin-bottom:14px;">${STUDENT.name}</div>
+          <div style="font-family:var(--font-display);font-size:clamp(26px,3.6vw,44px);font-weight:700;text-transform:uppercase;margin-bottom:10px;">${STUDENT.name}</div>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;max-width:420px;">Architecture student designing calm, practical, and climate-friendly homes, mosques, cafes, schools, and resorts.</p>
           <div class="info-pill-row">
             <div><div class="info-pill__label">Roll No.</div><div class="info-pill__val">${STUDENT.roll}</div></div>
             <div><div class="info-pill__label">Reg No.</div><div class="info-pill__val">${STUDENT.reg}</div></div>
@@ -274,11 +389,11 @@ const SLIDES = [
     html: () => `
       <div class="ds-page">
         <div class="ds-page__box" data-open="${pi}:${gi}"><img src="${pg.src}" alt="${p.name} ${pg.label}" /></div>
-        <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
           <div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="badge-num">${p.num}</span><span class="badge-sem">${p.sem}</span></div>
-          <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.6vw,44px);line-height:0.98;text-transform:uppercase;color:var(--teal-deep);">${p.name}</h2>
+          <h2 style="font-family:var(--font-display);font-size:clamp(26px,3.4vw,42px);line-height:0.98;text-transform:uppercase;color:var(--teal-deep);">${p.name}</h2>
           <div style="font-weight:700;color:var(--teal);">${pg.label}</div>
-          <p style="font-size:14px;color:var(--muted);">${p.desc}</p>
+          <p style="font-size:13.5px;color:var(--muted);">${p.desc}</p>
           <button class="btn btn--solid btn--sm" type="button" data-open="${pi}:${gi}" style="align-self:flex-start;">Zoom Page</button>
         </div>
       </div>`,
@@ -289,7 +404,7 @@ const SLIDES = [
       <div class="ds-cover">
         <div>
           <span class="badge-sem">Thank You</span>
-          <div class="ds-cover__big" style="font-size:clamp(40px,6vw,78px);">Thank You</div>
+          <div class="ds-cover__big" style="font-size:clamp(38px,6vw,74px);">Thank You</div>
           <p style="font-size:15px;color:var(--muted);margin-bottom:16px;">Architecture Portfolio by ${STUDENT.name}.</p>
           <div class="info-pill-row">
             <div><div class="info-pill__label">Roll No.</div><div class="info-pill__val">${STUDENT.roll}</div></div>
